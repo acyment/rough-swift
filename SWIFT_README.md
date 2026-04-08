@@ -139,6 +139,8 @@ const paths = generator.toPaths(drawable);
 
 ## Architecture
 
+**Migrated from Rough.js architecture** with Swift-native rendering:
+
 ```
 RoughGenerator          — Public API, produces Drawables
     |
@@ -158,6 +160,38 @@ RoughView / RoughLayer — UIKit integration
 - `RoughGenerator` is **not** thread-safe (mutable PRNG state). Create one per thread.
 - `Drawable` is a value type — safe to pass across threads.
 - `RoughView` and `RoughLayer` must be used on the main thread (UIKit requirement).
+
+## Migration Notes
+
+### From JavaScript to Swift
+
+| JavaScript | Swift | Notes |
+|------------|-------|-------|
+| `rough.canvas(canvas)` | `RoughRenderer()` or `CGContextRenderer.draw()` | Same generator, different rendering |
+| `rough.svg(svg)` | `gen.toPaths(drawable)` | Returns SVG path strings |
+| `rough.generator()` | `RoughGenerator()` | Direct equivalent |
+| `fill: null` | `fill: nil` | Optional String |
+| `fillStyle: 'hachure'` | `fillStyle: .hachure` | Enum instead of string |
+| `stroke: 'none'` | `stroke: "none"` | Same string value |
+
+### Color Format
+
+Both libraries accept:
+- Hex strings: `"#FF0000"`, `"#F00"`
+- Named colors: `"red"`, `"blue"`
+- RGB/RGBA: `"rgb(255,0,0)"`, `"rgba(255,0,0,0.5)"`
+
+### Coordinate System
+
+**Important**: Swift uses `CGPoint`/`CGRect` instead of separate x/y/width/height parameters in some cases:
+
+```swift
+// JavaScript
+rc.rectangle(10, 10, 200, 150) // x, y, width, height
+
+// Swift - CGRect based
+renderer.rectangle(CGRect(x: 10, y: 10, width: 200, height: 150))
+```
 
 ## License
 
