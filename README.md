@@ -19,7 +19,6 @@ npm install --save roughjs
 
 Or get the latest using unpkg: https://unpkg.com/roughjs@latest/bundled/rough.js
 
-
 If you are looking for bundled version in different formats, the npm package will have these in the following locations:
 
 CommonJS: `roughjs/bundled/rough.cjs.js`
@@ -27,7 +26,6 @@ CommonJS: `roughjs/bundled/rough.cjs.js`
 ESM: `roughjs/bundled/rough.esm.js`
 
 Browser IIFE: `roughjs/bundled/rough.js`
-
 
 ## Usage
 
@@ -152,4 +150,5 @@ Support this project with your organization. Your logo will show up here with a 
 <a href="https://opencollective.com/rough/organization/9/website"><img src="https://opencollective.com/rough/organization/9/avatar.svg"></a>
 
 ## License
+
 [MIT License](https://github.com/pshihn/rough/blob/master/LICENSE) (c) [Preet Shihn](https://twitter.com/preetster)
