@@ -1,4 +1,12 @@
-# Rough.js
+# RoughSwift
+
+**Native Swift migration of [Rough.js](https://roughjs.com)** for iOS/macOS
+
+This repository is a complete port of Rough.js to Swift. See [SWIFT_README.md](SWIFT_README.md) for Swift-specific documentation.
+
+---
+
+## Rough.js (Original JavaScript Library)
 
 <b>Rough.js</b> is a small (\<9 kB) graphics library that lets you draw in a _sketchy_, _hand-drawn-like_, style.
 The library defines primitives to draw lines, curves, arcs, polygons, circles, and ellipses. It also supports drawing [SVG paths](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Paths).
@@ -9,7 +17,33 @@ Rough.js works with both [Canvas](https://developer.mozilla.org/en-US/docs/Web/A
 
 [@RoughLib](https://twitter.com/RoughLib) on Twitter.
 
-## Install
+---
+
+## Swift Version
+
+For the native Swift/iOS port, see [SWIFT_README.md](SWIFT_README.md).
+
+### Quick Start (Swift)
+
+```swift
+import RoughSwift
+
+let renderer = RoughRenderer()
+var opts = Options()
+opts.seed = 42
+opts.fill = "red"
+
+// Generate and render a rectangle
+renderer.rectangle(CGRect(x: 10, y: 10, width: 200, height: 150), options: opts, in: context)
+```
+
+---
+
+---
+
+## JavaScript Usage (Original Rough.js)
+
+### Install
 
 from npm:
 
@@ -120,6 +154,16 @@ SVG Path with simplification:
 Some of the core algorithms were adapted from [handy](https://www.gicentre.net/software/#/handy/) processing lib.
 
 Algorithm to convert SVG arcs to Canvas [described here](https://www.w3.org/TR/SVG/implnote.html) was adapted from [Mozilla codebase](https://hg.mozilla.org/mozilla-central/file/17156fbebbc8/content/svg/content/src/nsSVGPathDataParser.cpp#l887)
+
+### Swift Migration
+
+This Swift port maintains the same algorithms and architecture as the original JavaScript library, adapted for:
+- **Core Graphics** instead of Canvas/SVG
+- **UIKit** for iOS/macOS app integration  
+- **Swift value types** (structs, enums) instead of JavaScript objects
+- **Native performance** with zero external dependencies
+
+Original Rough.js by [Preet Shihn](https://twitter.com/preetster).
 
 ## Contributors
 
