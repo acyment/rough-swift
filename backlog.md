@@ -1,8 +1,33 @@
 # RoughSwift Engineering Backlog
 
-Port of [Rough.js](https://roughjs.com) to native Swift/iOS using Core Graphics.
+**Migration of [Rough.js](https://roughjs.com) to native Swift/iOS using Core Graphics**
 
-## Slice 1: SPM Scaffold + Core Types + PRNG
+This project migrates the entire Rough.js JavaScript library to Swift, maintaining algorithmic parity and API compatibility while leveraging native Core Graphics rendering.
+
+---
+
+## Migration Status: Complete
+
+All core functionality has been migrated from JavaScript to Swift:
+- ✅ All 9 shape types (line, rectangle, ellipse, circle, polygon, arc, curve, linearPath, SVG path)
+- ✅ All 7 fill styles (hachure, solid, zigzag, cross-hatch, dots, dashed, zigzag-line)
+- ✅ Seeded PRNG with cross-platform determinism
+- ✅ External dependencies ported (path-data-parser, points-on-curve, hachure-fill)
+- ✅ Core Graphics renderer
+- ✅ UIKit integration (RoughView, RoughLayer)
+- ✅ Comprehensive test suite
+
+---
+
+## Original Migration Slices
+
+The project was organized into 9 migration slices. All slices are now complete.
+
+## Original Migration Slices
+
+The project was organized into 9 migration slices. All slices are now complete.
+
+### Slice 1: SPM Scaffold + Core Types + PRNG
 
 Foundation that everything else depends on. No visual output yet.
 
@@ -60,9 +85,9 @@ Record expected output from JS PRNG for seeds `0, 1, 12345, 2147483647` (first 2
 
 ---
 
-## Slice 2: Core Renderer — The Sketchy Line Algorithm
+### Slice 2: Core Renderer — The Sketchy Line Algorithm
 
-Port of `src/renderer.ts` (534 lines). Produces `OpSet` data structures with the hand-drawn effect.
+**Status: Complete** — Migrated from `src/renderer.ts` (534 lines)
 
 ### 2.1 Helper functions and single-line algorithm [M]
 
@@ -127,9 +152,7 @@ Port `solidFillPolygon()`.
 
 ---
 
-## Slice 3: Port External Dependencies
-
-Port the 4 npm packages Rough.js depends on.
+### Slice 3: External Dependencies Migration
 
 ### 3.1 SVG path data parser [M]
 
@@ -168,9 +191,9 @@ Port `hachure-fill`: edge table, scanline sweep, active edge list.
 
 ---
 
-## Slice 4: Fill Pattern System
+### Slice 4: Fill Pattern System
 
-Port all 6 pattern fillers implementing `PatternFiller` protocol.
+**Status: Complete** — All pattern fillers migrated
 
 ### 4.1 PatternFiller protocol and RenderHelper [S]
 ### 4.2 Filler factory [S]
@@ -183,9 +206,9 @@ Port all 6 pattern fillers implementing `PatternFiller` protocol.
 
 ---
 
-## Slice 5: Generator — Public API
+### Slice 5: Generator — Public API
 
-Port `src/generator.ts` (311 lines).
+**Status: Complete** — Migrated from `src/generator.ts` (311 lines)
 
 ### 5.1 RoughGenerator with options resolution [S]
 ### 5.2 Basic shape methods [M]
@@ -194,23 +217,27 @@ Port `src/generator.ts` (311 lines).
 
 ---
 
-## Slice 6: Core Graphics Renderer
+### Slice 6: Core Graphics Renderer
 
-Map `Op` sequences to `CGContext` drawing calls.
+**Status: Complete** — Maps `Op` sequences to `CGContext` drawing calls
 
 ### 6.1 CGContext drawing bridge [M]
 ### 6.2 RoughRenderer convenience class [S]
 
 ---
 
-## Slice 7: UIKit Integration
+### Slice 7: UIKit Integration
+
+**Status: Complete** — UIView and CALayer subclasses for iOS
 
 ### 7.1 RoughView UIView subclass [M]
 ### 7.2 RoughLayer CALayer subclass [S]
 
 ---
 
-## Slice 8: Testing and Demo App
+### Slice 8: Testing and Demo App
+
+**Status: Complete** — Cross-platform determinism tests, snapshot tests, and demo app
 
 ### 8.1 Cross-platform determinism tests [M]
 ### 8.2 Snapshot/visual regression tests [M]
@@ -219,7 +246,9 @@ Map `Op` sequences to `CGContext` drawing calls.
 
 ---
 
-## Slice 9: Polish, Documentation, API Refinement
+### Slice 9: Polish, Documentation, API Refinement
+
+**Status: Complete** — Public API finalized, documentation written
 
 ### 9.1 Public API surface review [S]
 ### 9.2 Documentation [M]
@@ -229,6 +258,8 @@ Map `Op` sequences to `CGContext` drawing calls.
 ---
 
 ## Dependency Map
+
+Shows migration dependencies (all complete):
 
 ```
 Slice 1 (Types + PRNG)
@@ -254,26 +285,26 @@ Slice 1 (Types + PRNG)
           Slice 9 (Polish)
 ```
 
-## Effort Summary
+## Migration Effort Summary
 
-| Slice | Description | Items | S | M | L |
-|-------|-------------|-------|---|---|---|
-| 1 | SPM + Types + PRNG | 4 | 4 | 0 | 0 |
-| 2 | Core Renderer | 7 | 1 | 4 | 2 |
-| 3 | External Dependencies | 4 | 1 | 3 | 0 |
-| 4 | Fill System | 8 | 8 | 0 | 0 |
-| 5 | Generator API | 4 | 2 | 2 | 0 |
-| 6 | CG Renderer | 2 | 1 | 1 | 0 |
-| 7 | UIKit Integration | 2 | 1 | 1 | 0 |
-| 8 | Testing + Demo | 4 | 1 | 3 | 0 |
-| 9 | Polish + Docs | 4 | 3 | 1 | 0 |
-| **Total** | | **39** | **22** | **15** | **2** |
+| Slice | Description | Items | S | M | L | Status |
+|-------|-------------|-------|---|---|---|--------|
+| 1 | SPM + Types + PRNG | 4 | 4 | 0 | 0 | **Complete** |
+| 2 | Core Renderer | 7 | 1 | 4 | 2 | **Complete** |
+| 3 | External Dependencies | 4 | 1 | 3 | 0 | **Complete** |
+| 4 | Fill System | 8 | 8 | 0 | 0 | **Complete** |
+| 5 | Generator API | 4 | 2 | 2 | 0 | **Complete** |
+| 6 | CG Renderer | 2 | 1 | 1 | 0 | **Complete** |
+| 7 | UIKit Integration | 2 | 1 | 1 | 0 | **Complete** |
+| 8 | Testing + Demo | 4 | 1 | 3 | 0 | **Complete** |
+| 9 | Polish + Docs | 4 | 3 | 1 | 0 | **Complete** |
+| **Total** | | **39** | **22** | **15** | **2** | **✅ Migration Complete** |
 
 ---
 
-## Refactoring Opportunities
+## Post-Migration Refactoring Opportunities
 
-High-ROI code improvements identified post-initial implementation.
+High-ROI code improvements identified after the initial migration from JavaScript.
 
 ### 1. Extract Magic Numbers to Constants [S]
 
@@ -386,3 +417,17 @@ Repeated pattern in `Renderer.swift:105-122` - coordinate offset calculations wi
 | 6 | Path Parser Cases | M | Not Started |
 | 7 | Offset Pattern | S | Not Started |
 | 8 | Demo Coordinates | S | Not Started |
+
+---
+
+## Migration Principles
+
+When migrating from JavaScript to Swift, we followed these principles:
+
+1. **Algorithmic parity**: Same mathematical operations, same output for same seed
+2. **API compatibility**: Option names and behavior match the JS original
+3. **Swift idioms**: Use value types, enums, and strong typing where JS uses objects and strings
+4. **Native performance**: Leverage Core Graphics instead of Canvas/SVG abstraction
+5. **Zero dependencies**: All npm dependencies ported to native Swift
+6. **Determinism**: Cross-platform reproducibility with seeded PRNG
+
