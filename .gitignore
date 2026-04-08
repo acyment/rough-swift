@@ -6,3 +6,5 @@ bin
 dist
 bundled
 bug.html
+.build/
+.claude/
