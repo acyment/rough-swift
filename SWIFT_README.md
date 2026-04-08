@@ -91,6 +91,13 @@ roughView.circle(center: CGPoint(x: 150, y: 150), diameter: 100, options: opts)
 view.addSubview(roughView)
 ```
 
+**JavaScript equivalent:**
+```js
+const rc = rough.canvas(canvas);
+rc.rectangle(20, 20, 260, 200, { seed: 42, fill: 'green' });
+rc.circle(150, 150, 100, { seed: 42, fill: 'green' });
+```
+
 ### Server-side / headless usage
 
 `RoughGenerator` works without any UI framework — use it in Node-like server contexts:
@@ -103,7 +110,16 @@ let drawable = gen.rectangle(x: 0, y: 0, width: 100, height: 100, options: opts)
 let paths = gen.toPaths(drawable) // Serialize to SVG path strings
 ```
 
+**JavaScript equivalent:**
+```js
+const generator = rough.generator();
+const drawable = generator.rectangle(0, 0, 100, 100, { seed: 42 });
+const paths = generator.toPaths(drawable);
+```
+
 ## Options Reference
+
+**Migrated directly from Rough.js** — all options match the JavaScript API:
 
 | Option               | Type        | Default    | Description                                       |
 | -------------------- | ----------- | ---------- | ------------------------------------------------- |
