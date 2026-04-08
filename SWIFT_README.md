@@ -8,13 +8,14 @@ This is a complete port of the JavaScript Rough.js library to Swift, maintaining
 
 ## Features
 
-- All 9 shape types: line, rectangle, ellipse, circle, polygon, arc, curve, linearPath, SVG path
-- All 7 fill styles: hachure, solid, zigzag, cross-hatch, dots, dashed, zigzag-line
-- Seeded PRNG for deterministic output (same seed = same drawing)
-- Pure Core Graphics rendering — no web views
-- UIKit integration via `RoughView` and `RoughLayer`
-- `Codable` support for `Drawable`, `Options`, and all core types
-- Zero external dependencies
+- **Full Rough.js parity**: All 9 shape types and 7 fill styles from the original JavaScript library
+- **API compatibility**: Same options, same behavior, same seed-based determinism
+- **All 7 fill styles**: hachure, solid, zigzag, cross-hatch, dots, dashed, zigzag-line
+- **Seeded PRNG for deterministic output**: Same seed produces identical drawings across platforms
+- **Pure Core Graphics rendering**: No web views, native iOS/macOS performance
+- **UIKit integration** via `RoughView` and `RoughLayer`
+- **`Codable` support** for `Drawable`, `Options`, and all core types
+- **Zero external dependencies**: Self-contained Swift package
 
 ## Installation
 
@@ -49,6 +50,12 @@ let rect = gen.rectangle(x: 10, y: 10, width: 200, height: 150, options: opts)
 CGContextRenderer.draw(rect, in: context)
 ```
 
+**JavaScript equivalent:**
+```js
+const rc = rough.canvas(canvas);
+rc.rectangle(10, 10, 200, 150, { seed: 42, fill: 'red', fillStyle: 'hachure' });
+```
+
 ### Using RoughRenderer (convenience)
 
 ```swift
@@ -61,6 +68,14 @@ opts.fill = "blue"
 renderer.rectangle(CGRect(x: 10, y: 10, width: 200, height: 150), options: opts, in: context)
 renderer.ellipse(center: CGPoint(x: 150, y: 100), width: 120, height: 80, options: opts, in: context)
 renderer.line(from: CGPoint(x: 10, y: 10), to: CGPoint(x: 200, y: 150), options: opts, in: context)
+```
+
+**JavaScript equivalent:**
+```js
+const rc = rough.canvas(canvas);
+rc.rectangle(10, 10, 200, 150, { seed: 42, fill: 'blue' });
+rc.ellipse(150, 100, 120, 80, { seed: 42, fill: 'blue' });
+rc.line(10, 10, 200, 150, { seed: 42, fill: 'blue' });
 ```
 
 ### Using RoughView (UIKit)
